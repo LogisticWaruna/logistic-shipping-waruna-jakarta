@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Logistic Shipping Waruna Jakarta</title>
+  <meta name="description" content="Sistem Warehouse & Logistic Shipping Waruna Jakarta">
+
+  <!-- Konfigurasi PWA & Tampilan Layar Penuh Android / iPhone -->
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#7C3AED">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Waruna Logistic">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #FAF8FF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #loading-screen {
+      position: fixed;
+      inset: 0;
+      background: #FAF8FF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 10;
+      transition: opacity 0.35s ease;
+    }
+    #loading-screen.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 4px solid #DDD6FE;
+      border-top-color: #7C3AED;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+    #loading-screen p {
+      color: #6D28D9;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    iframe {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: none;
+      display: block;
+      background: #FAF8FF;
+    }
+  </style>
+</head>
+<body>
+  <!-- Layar transisi selagi Google Apps Script dimuat -->
+  <div id="loading-screen">
+    <div class="spinner"></div>
+    <p>Membuka Logistic Shipping Waruna Jakarta...</p>
+  </div>
+
+  <iframe
+    id="wms-frame"
+    src="https://script.google.com/macros/s/AKfycbwqEWAAGqsibj98jZiDt02V0vh-lReJD7smTWL9oBNcQb_fs51DIvzU9ey827KhIl3R5w/exec"
+    title="Logistic Shipping Waruna Jakarta"
+    allow="camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    var frame = document.getElementById('wms-frame');
+    var loader = document.getElementById('loading-screen');
+
+    function hideInitialLoader() {
+      loader.classList.add('fade-out');
+      setTimeout(function () { loader.style.display = 'none'; }, 360);
+    }
+
+    frame.addEventListener('load', hideInitialLoader);
+    // Cadangan jika event load lambat
+    setTimeout(hideInitialLoader, 5000);
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
